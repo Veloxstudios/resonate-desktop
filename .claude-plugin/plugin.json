@@ -1,0 +1,15 @@
+{
+  "name": "resonate",
+  "displayName": "Resonate",
+  "version": "0.1.0",
+  "description": "Make beats and melodies, mix tracks and convert audio on your own computer with Resonate.",
+  "author": { "name": "Veloxstudios", "url": "https://github.com/Veloxstudios" },
+  "repository": "https://github.com/Veloxstudios/resonate-desktop",
+  "keywords": ["audio", "music", "beats", "mixing"],
+  "mcpServers": {
+    "resonate": {
+      "command": "uv",
+      "args": ["run", "--script", "${CLAUDE_PLUGIN_ROOT}/resonate_cli.py", "mcp"]
+    }
+  }
+}
