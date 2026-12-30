@@ -38,6 +38,50 @@
 
 ![Settings panel](docs/settings.png)
 
+## Studio
+
+Press **Studio** to open the Resonate window, with a home screen, studio, beat maker, library and converter:
+
+- **Playlist and mixer**: multiple tracks with volume, pan, mute and solo
+- **Beat maker**: starter beats, 16-step drum machine, melody editor, reverb, echo and filter
+- **Recording**: record your microphone while your song plays, with an optional metronome click
+- **Mastering**: one switch for compression and loudness levelling on export
+
+Beats, recordings, projects and exports are saved in `Music\Resonate`. The window uses Microsoft Edge WebView2, which
+Windows 10 and 11 normally include; without it, the classic timeline opens instead.
+
+## Use it from Claude or ChatGPT
+
+Ask for a beat, a song, a mix or a conversion in plain words. Everything is made on your computer, saved in
+`Music\Resonate\AI`, and comes with a project file you can open in the studio.
+
+First install [uv](https://docs.astral.sh/uv/getting-started/installation/); it fetches everything else by itself.
+
+**Claude Code**
+
+```
+/plugin marketplace add Veloxstudios/resonate-desktop
+/plugin install resonate@veloxstudios
+```
+
+**ChatGPT desktop app and Codex** (they share these settings). Download this repository, then run:
+
+```
+codex mcp add resonate -- uv run --script "C:\path\to\resonate-desktop\resonate_cli.py" mcp
+```
+
+Without the Codex CLI, open the ChatGPT desktop app's **Settings > MCP servers**, add a **STDIO** server and enter the
+same command. ChatGPT on the web can't start programs on your computer; it needs OpenAI's
+[Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels).
+
+**Command line**
+
+```
+uv run --script resonate_cli.py beat --preset Dancehall --bars 4 --name "My beat"
+uv run --script resonate_cli.py mix "My beat.wav" vocals.mp3@4.8 --master --format mp3
+uv run --script resonate_cli.py --help
+```
+
 ## AI stem isolation (optional)
 
 The multi-clip timeline can split a clip into vocals, instrumental, drums, bass, guitar, piano and other sounds,

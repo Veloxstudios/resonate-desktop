@@ -1,0 +1,8 @@
+{
+  "name": "veloxstudios",
+  "description": "Audio tools by Veloxstudios",
+  "owner": { "name": "Veloxstudios" },
+  "plugins": [
+    { "name": "resonate", "source": "./", "description": "Make beats, mix tracks and convert audio with Resonate." }
+  ]
+}

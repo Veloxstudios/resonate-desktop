@@ -567,7 +567,7 @@ class AudioEditor(ctk.CTkFrame):
         header=ctk.CTkFrame(self,fg_color="transparent");header.pack(fill="x",padx=24,pady=(18,8))
         MotionButton(header,text="← Back",width=85,command=self.destroy).pack(side="left",padx=(0,18))
         ctk.CTkLabel(header,text="Audio editor",font=font(24),text_color=TEXT).pack(side="left")
-        MotionButton(header,text="Multi-clip timeline",width=140,command=app.open_timeline).pack(side="right",padx=8)
+        MotionButton(header,text="Open studio",width=110,command=app.open_timeline).pack(side="right",padx=8)
         ctk.CTkLabel(header,text=elide(os.path.basename(row.path),40),font=font(12),text_color=MUTED).pack(side="right")
         body=ctk.CTkScrollableFrame(self,fg_color=BG,corner_radius=0)
         body.pack(fill="both",expand=True,padx=8,pady=(0,12))
@@ -1323,7 +1323,29 @@ class App(ctk.CTk):
                 return
             widget=getattr(widget,"master",None)
 
+    def launch_studio(self):
+        """Open the Resonate window as its own process. False if it can't run here."""
+        import importlib.util
+        running=getattr(self,"studio_process",None)
+        if running is not None and running.poll() is None:
+            return True
+        if importlib.util.find_spec("webview") is None:
+            return False
+        command=[sys.executable] if getattr(sys,"frozen",False) else [sys.executable,os.path.abspath(__file__)]
+        # A one-file exe starting itself has to unpack its own copy, not share this one's.
+        environment=dict(os.environ,PYINSTALLER_RESET_ENVIRONMENT="1")
+        self.studio_process=subprocess.Popen(command+["--studio"]+[row.path for row in self.rows[:100]],env=environment,creationflags=NO_WINDOW)
+        def check():
+            if self.studio_process.poll():
+                self.open_classic_timeline()
+        self.after(4000,check)
+        return True
+
     def open_timeline(self):
+        if not self.launch_studio():
+            self.open_classic_timeline()
+
+    def open_classic_timeline(self):
         from multitrack import Timeline
         current=getattr(self,"active_editor",None)
         if isinstance(current,Timeline):
@@ -1636,7 +1658,7 @@ class App(ctk.CTk):
         self.caption(top, "Files").pack(side="left")
         self.count_label = ctk.CTkLabel(top, text="", font=font(11), text_color=FAINT)
         self.count_label.pack(side="left", padx=8)
-        self.timeline_btn=self.ghost_button(top,"Timeline",self.open_timeline,width=85)
+        self.timeline_btn=self.ghost_button(top,"Studio",self.open_timeline,width=85)
         self.timeline_btn.pack(side="right",padx=(6,0))
         self.clear_btn = self.ghost_button(top, "Clear", self.clear_files, width=70)
         self.clear_btn.pack(side="right")
@@ -2161,6 +2183,10 @@ class App(ctk.CTk):
 
 
 if __name__ == "__main__":
+    if len(sys.argv)>1 and sys.argv[1]=='--studio':
+        from webstudio import main as run_studio
+        run_studio(sys.argv[2:])
+        sys.exit()
     if len(sys.argv)>2 and sys.argv[1]=='--verify-isolation-engine':
         from isolation import find_engine
         from isolation_runtime import launch_engine
