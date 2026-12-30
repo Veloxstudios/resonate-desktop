@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Resonate</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" data-page="home">
+  <div class="aura"></div>
+  <header>
+    <button class="brand" data-go="home" aria-label="Home"><span class="bars" data-bars></span><span class="word">RESONATE</span></button>
+    <nav class="tabs"><i class="glide"></i>
+      <button data-go="studio">Studio</button><button data-go="beat">Beat Maker</button><button data-go="library">Library</button>
+    </nav>
+    <div class="right">
+      <button id="search" data-icon="search" aria-label="Search" data-tip="Search  Ctrl K"></button>
+      <button id="bell" data-icon="bell" aria-label="Activity" data-tip="Activity"><b class="dot"></b></button>
+      <button id="me" class="avatar" aria-label="You"><i></i></button>
+    </div>
+  </header>
+  <aside><i class="glide"></i>
+    <button data-go="home" data-icon="house" data-tip="Home" aria-label="Home"></button>
+    <button data-go="studio" data-bars="5" data-tip="Studio" aria-label="Studio"></button>
+    <button data-go="beat" data-icon="layout-grid" data-tip="Beat Maker" aria-label="Beat Maker"></button>
+    <button data-go="library" data-icon="folder" data-tip="Library" aria-label="Library"></button>
+    <button data-go="convert" data-icon="music" data-tip="Converter" aria-label="Converter"></button>
+    <button data-go="settings" data-icon="settings" data-tip="Settings" aria-label="Settings"></button>
+  </aside>
+  <main>
+    <section id="home">
+      <div class="bars big" data-bars></div>
+      <h1 class="word">RESONATE</h1>
+      <div class="cards">
+        <button class="card lit" data-start="beat" data-bars="5" data-tip="Make a beat" aria-label="Make a beat"></button>
+        <button class="card" data-start="record" data-icon="mic" data-tip="Record" aria-label="Record"></button>
+        <button class="card" data-start="import" data-icon="folder-plus" data-tip="Add audio files" aria-label="Add audio files"></button>
+      </div>
+      <div class="pager"><i class="on"></i><i></i><i></i></div>
+    </section>
+
+    <section id="studio">
+      <div class="panel toolbar">
+        <div class="box transport">
+          <button id="rewind" data-icon="skip-back" class="solid" aria-label="Back to start" data-tip="Back to start"></button>
+          <button id="play" class="hero" data-icon="play" aria-label="Play" data-tip="Play  Space"></button>
+          <button id="record" aria-label="Record" data-tip="Record"><i></i></button>
+          <button id="stop" aria-label="Stop" data-tip="Stop"><i></i></button>
+        </div>
+        <div id="clock">0:00.0 / 0:00.0</div>
+        <button id="metro" class="box" data-tip="Click track for playing and recording"><span data-icon="metronome"></span><span class="two">Metronome<br><em>Off</em></span><span data-icon="chevron-down" class="chev"></span></button>
+        <button id="clipTools" class="box round" data-bars="5" aria-label="Clip tools" data-tip="Clip tools: speed, fades, pan, AI"></button>
+        <button id="more" data-icon="ellipsis" aria-label="More" data-tip="Project menu"></button>
+      </div>
+      <div class="timeline"><div class="sheet"></div>
+        <div class="empty"><p>Your song starts here</p><div><button class="glow" data-start="beat">Make a beat</button><button class="box" data-start="record">Record</button><button class="box" data-start="import">Add audio</button></div></div>
+      </div>
+      <div class="bottom">
+        <button id="add" class="box round" data-icon="plus" aria-label="Add" data-tip="Add to song"></button>
+        <div class="box pair"><button id="split" data-icon="scissors" aria-label="Split" data-tip="Split at playhead  S"></button><button id="copy" data-icon="copy" aria-label="Duplicate" data-tip="Duplicate clip  Ctrl D"></button></div>
+        <button id="undo" data-icon="undo-2" aria-label="Undo" data-tip="Undo  Ctrl Z"></button>
+        <button id="redo" data-icon="redo-2" aria-label="Redo" data-tip="Redo  Ctrl Y"></button>
+        <div class="box zoom"><span data-icon="zoom-in"></span><input id="zoom" type="range" min="0" max="1" step=".001" value="0" aria-label="Zoom"></div>
+        <button id="master" class="box drop"><span>Auto-master: Off</span><span data-icon="chevron-down" class="chev"></span></button>
+        <button id="format" class="box drop"><span>MP3</span><span data-icon="chevron-down" class="chev"></span></button>
+        <button id="export" class="glow"><span data-icon="upload"></span>Export</button>
+      </div>
+    </section>
+
+    <section id="beat">
+      <div class="panel toolbar">
+        <button id="fromTop" data-icon="play" aria-label="Play from the start" data-tip="Play from step 1"></button>
+        <button id="beatPlay" class="hero" data-icon="play" aria-label="Play" data-tip="Play  Space"></button>
+        <button id="starter" class="box drop"><span>Starter Beat</span><span data-icon="chevron-down" class="chev"></span></button>
+        <button id="beatUndo" data-icon="undo-2" aria-label="Undo" data-tip="Undo  Ctrl Z"></button>
+        <button id="beatRedo" data-icon="redo-2" aria-label="Redo" data-tip="Redo  Ctrl Y"></button>
+        <button id="beatClear">Clear</button>
+        <span class="grow"></span>
+        <span>Tempo</span>
+        <button id="tempo" class="box drop" data-tip="Click to choose, or scroll"><span>100 BPM</span><span data-icon="chevron-down" class="chev"></span></button>
+      </div>
+      <div class="views"><button data-view="drums" class="on">Drums</button><button data-view="melody">Melody</button>
+        <span class="grow"></span><button id="toStudio" class="glow">Add to Studio</button></div>
+      <div class="panel pattern"><div class="ruler"></div><div class="grid"></div></div>
+      <div class="bottom">
+        <button id="wave" class="box drop"><span>Melody Sound</span><span class="value">Saw</span><span data-icon="chevron-down" class="chev"></span></button>
+        <button id="bars" class="box drop"><span>Repeat</span><span class="value">2 Bars</span><span data-icon="chevron-down" class="chev"></span></button>
+        <span class="grow"></span><div class="knobs"></div>
+      </div>
+    </section>
+
+    <section id="library">
+      <div class="panel top"><h2>Library</h2>
+        <div class="filters"><button class="on">All</button><button>Beats</button><button>Recordings</button><button>Samples</button><button>Projects</button></div>
+        <button id="import" class="box"><span data-icon="download"></span>Import</button></div>
+      <div class="panel table"><div class="row head"><span></span><span></span><button data-sort="name">Name</button><button data-sort="type">Type</button><button data-sort="seconds">Duration</button><button data-sort="added">Date Added</button><span></span></div><div class="rows"></div></div>
+    </section>
+
+    <section id="convert">
+      <div class="panel top"><h2>Converter</h2><div class="filters" id="targets"></div><button id="pick" class="box"><span data-icon="plus"></span>Add files</button></div>
+      <div class="panel table"><div class="rows" id="queue"></div></div>
+      <div class="bottom"><span class="grow"></span><button id="convertAll" class="glow">Convert</button></div>
+    </section>
+
+    <section id="settings">
+      <div class="panel top"><h2>Settings</h2></div>
+      <div class="panel options">
+        <label><span><b>Animations</b><small>Glows, waves and transitions</small></span><input type="checkbox" id="motion"></label>
+        <label><span><b>Snap clips together</b><small>Hold Alt while dragging to place freely</small></span><input type="checkbox" id="snap"></label>
+        <label><span><b>Play the song while recording</b><small>Use headphones so it isn't recorded too</small></span><input type="checkbox" id="overdub"></label>
+        <label><span><b>Your files</b><small id="folder"></small></span><button id="openFolder" class="box">Open folder</button></label>
+      </div>
+    </section>
+  </main>
+  <div id="panel" class="panel"></div>
+  <div id="toasts"></div>
+  <input type="file" id="files" multiple hidden accept="audio/*,video/*,.json,.opus,.wma,.flac,.aiff,.mkv">
+</div>
+<div id="float"></div><div id="tip"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

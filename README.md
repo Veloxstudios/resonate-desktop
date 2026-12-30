@@ -40,14 +40,15 @@
 
 ## Studio
 
-Open **Studio** to arrange and mix audio:
+Press **Studio** to open the Resonate window, with a home screen, studio, beat maker, library and converter:
 
 - **Playlist and mixer**: multiple tracks with volume, pan, mute and solo
 - **Beat maker**: starter beats, 16-step drum machine, melody editor, reverb, echo and filter
-- **Recording**: record your microphone onto a new track, with an optional metronome click
+- **Recording**: record your microphone while your song plays, with an optional metronome click
 - **Mastering**: one switch for compression and loudness levelling on export
 
-Beats and recordings are saved in `Music\Resonate`.
+Beats, recordings, projects and exports are saved in `Music\Resonate`. The window uses Microsoft Edge WebView2, which
+Windows 10 and 11 normally include; without it, the classic timeline opens instead.
 
 ## Use it from Claude or ChatGPT
 

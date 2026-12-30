@@ -60,6 +60,9 @@ class Clip(_ClipBase, total=False):
 
 
 def ffmpeg():
+    bundled = Path(getattr(sys, '_MEIPASS', ''), 'ffmpeg.exe')
+    if getattr(sys, 'frozen', False) and bundled.is_file():
+        return str(bundled)
     found = shutil.which('ffmpeg')
     if found:
         return found
